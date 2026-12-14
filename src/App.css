@@ -1,0 +1,2458 @@
+/* =========================================================
+   App.css — styles for SkillForge pages & components
+   Colors/fonts come from index.css (var(--primary) etc.)
+   ========================================================= */
+
+/* ---------- Navbar ---------- */
+.navigation-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 48px);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.heading-map {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.Navigation-map {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.Navigation-map a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-h);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.Navigation-map a svg {
+  color: var(--primary);
+}
+
+.Navigation-map a:hover {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+/* The tab for the page you are currently on */
+.Navigation-map a.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.Navigation-map a.active svg {
+  color: #fff;
+}
+
+/* number of saved courses on the Bookmarks tab */
+.navbar-bookmark-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.Navigation-map a.active .navbar-bookmark-count {
+  background: #fff;
+  color: var(--primary);
+}
+
+/* Logout button in the navbar */
+.logout-button {
+  padding: 8px 18px;
+  border: 1.5px solid color-mix(in srgb, #ef4444 40%, var(--border));
+  border-radius: 999px;
+  background: transparent;
+  font: 600 15px var(--sans);
+  color: #dc2626;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.logout-button:hover {
+  border-color: #ef4444;
+  background: #ef4444;
+  color: #fff;
+}
+
+/* ---------- Buttons (Button.jsx uses .button-get-started) ---------- */
+.button-get-started {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font: 600 16px/1 var(--sans);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.button-get-started:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.button-get-started:active {
+  transform: translateY(0);
+}
+
+.button-get-started:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  outline-offset: 3px;
+}
+
+.button-get-started:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================================
+   Home page (Home.jsx)
+   ========================================================= */
+
+/* ---------- Hero ---------- */
+.main-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-content: center;
+  gap: 22px 14px;
+  min-height: 82vh;
+  padding: 96px 24px 88px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 40%),
+    radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--secondary) 16%, transparent), transparent 40%),
+    radial-gradient(color-mix(in srgb, var(--primary) 14%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, 26px 26px;
+}
+
+/* small badge above the heading */
+.main-section::before {
+  content: "🚀  New courses added every week";
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 8px 18px;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 8%, var(--bg));
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  animation: card-in 0.5s ease both;
+}
+
+/* stats line under the buttons */
+.main-section::after {
+  content: "22+ Courses   •   6 Categories   •   Free to start";
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: pre;
+  color: var(--text);
+  animation: card-in 0.5s 0.3s ease both;
+}
+
+.main-container-heading {
+  grid-column: 1 / -1;
+  max-width: 860px;
+  margin: 0 auto;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  background: linear-gradient(120deg, var(--text-h) 30%, var(--primary) 70%, var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: card-in 0.5s 0.1s ease both;
+}
+
+.constructor-para {
+  grid-column: 1 / -1;
+  max-width: 580px;
+  margin: 0 auto 10px;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.65;
+  animation: card-in 0.5s 0.2s ease both;
+}
+
+/* hero buttons */
+.main-section .button-get-started {
+  padding: 16px 30px;
+  border-radius: 14px;
+  font-size: 17px;
+  animation: card-in 0.5s 0.25s ease both;
+}
+
+/* Get Started: gradient (paints over Button.jsx's inline color) */
+.main-section .button-get-started:first-of-type {
+  justify-self: end;
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.main-section .button-get-started:first-of-type svg {
+  transition: transform 0.2s ease;
+}
+
+.main-section .button-get-started:first-of-type:hover svg {
+  transform: translateX(4px);
+}
+
+/* Explore Courses: clean outlined style */
+.main-section .button-get-started:last-of-type {
+  justify-self: start;
+  border: 1.5px solid var(--border);
+  background-image: linear-gradient(var(--bg), var(--bg));
+  color: var(--text-h) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.main-section .button-get-started:last-of-type:hover {
+  border-color: var(--primary);
+  color: var(--primary) !important;
+  filter: none;
+}
+
+/* ---------- Shared section box ---------- */
+.null-container,
+.featured-courses,
+.Section-3 {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 88px 24px;
+}
+
+/* section headings get a gradient underline */
+.explore-learning-categories,
+.heading-why,
+.featured-courses::before {
+  display: block;
+  margin-bottom: 44px;
+  text-align: center;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--text-h);
+}
+
+.explore-learning-categories::after,
+.heading-why::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+/* ---------- Categories ---------- */
+.unorderedlist,
+.feautres-list {
+  list-style: none;
+}
+
+.cat-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.cat-list > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 16px 26px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cat-list > div svg {
+  box-sizing: content-box;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--bg-soft);
+  transition: transform 0.3s ease;
+}
+
+.cat-list > div:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.cat-list > div:hover svg {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.container-sub-para {
+  font-size: 15.5px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-h);
+}
+
+/* ---------- Featured programs ---------- */
+.featured-courses {
+  max-width: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 6%, var(--bg)),
+    color-mix(in srgb, var(--secondary) 6%, var(--bg))
+  );
+}
+
+/* adds a heading to this section with CSS */
+.featured-courses::before {
+  content: "Popular Programs";
+}
+
+.feautres-list {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.features-list3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.division-features-logos {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 30px 26px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.division-features-logos::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.division-features-logos svg {
+  box-sizing: content-box;
+  padding: 13px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.division-features-logos:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.division-features-logos:hover::before {
+  transform: scaleX(1);
+}
+
+.entery-level-programs {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.para-Descriptions {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Why SkillForge ---------- */
+.Section-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.heading-why {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+}
+
+.containerwhy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  list-style: none;
+  padding: 32px 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-h);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.containerwhy::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--success);
+}
+
+.containerwhy:hover {
+  transform: translateY(-6px);
+  border-color: var(--success);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--success) 16%, transparent);
+}
+
+/* ---------- Final call-to-action ---------- */
+.Final-sections {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 56px;
+  padding: 64px 24px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 24px 50px color-mix(in srgb, var(--primary) 30%, transparent);
+  overflow: hidden;
+}
+
+/* decorative circles */
+.Final-sections::before,
+.Final-sections::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.Final-sections::before {
+  width: 260px;
+  height: 260px;
+  top: -110px;
+  left: -80px;
+}
+
+.Final-sections::after {
+  width: 200px;
+  height: 200px;
+  bottom: -90px;
+  right: -60px;
+}
+
+.Starting-point {
+  position: relative;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.Starting-point::after {
+  content: "Join thousands of learners building real skills today.";
+  display: block;
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Button.jsx sets colors inline, so !important is needed to override */
+.Final-sections .button-get-started {
+  position: relative;
+  padding: 16px 32px;
+  border-radius: 14px;
+  font-size: 17px;
+  background-color: #fff !important;
+  color: var(--primary) !important;
+}
+
+/* turn off motion for people who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  .main-section::before,
+  .main-section::after,
+  .main-container-heading,
+  .constructor-para,
+  .main-section .button-get-started {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   Login page (Login.jsx)
+   ========================================================= */
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 420px);
+  justify-content: center;
+  align-items: stretch;
+  gap: 0;
+  width: min(900px, calc(100% - 32px));
+  margin: 64px auto;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--primary) 18%, transparent);
+  overflow: hidden;
+  animation: card-in 0.5s ease both;
+}
+
+/* ---------- Left: form card ---------- */
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 48px 40px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.login-logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.login-credentials {
+  font-size: clamp(26px, 4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.login-subtitle {
+  font-size: 15px;
+}
+
+/* ---------- Form ---------- */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.form-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  font: 500 15px var(--sans);
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.form-input:hover {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  background: var(--bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.forgot-link,
+.signup-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.forgot-link:hover,
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  font-size: 14px;
+  color: var(--text-h);
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-checkbox {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* Login button (Button.jsx) — gradient paints over its inline blue */
+.login-form .button-get-started {
+  width: 100%;
+  max-width: none;
+  margin-top: 6px;
+  padding: 15px;
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+/* password input with eye button */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .form-input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.password-toggle:hover {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* shown on the login page when someone is already logged in */
+.logged-in-box {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--success) 8%, transparent);
+}
+
+.logged-in-text {
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.logged-in-box .button-get-started {
+  width: 100%;
+  background-image: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* error message */
+.login-error {
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, #ef4444 35%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  font-size: 14px;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+/* "or" line */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.signup-text {
+  text-align: center;
+  font-size: 14.5px;
+}
+
+/* ---------- Right: info panel ---------- */
+.login-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 40px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.18), transparent 40%),
+    linear-gradient(145deg, var(--primary), var(--secondary));
+  color: #fff;
+  overflow: hidden;
+}
+
+/* decorative circle */
+.login-side::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  bottom: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.login-side-heading {
+  font-size: clamp(26px, 3.5vw, 34px);
+  font-weight: 800;
+  color: #fff;
+}
+
+.login-side-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.login-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  list-style: none;
+}
+
+.login-side-item {
+  position: relative;
+  padding-left: 34px;
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+.login-side-item::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  font-weight: 800;
+  transform: translateY(-50%);
+}
+
+/* ---------- Login: phones & tablets ---------- */
+@media (max-width: 820px) {
+  .login-page {
+    grid-template-columns: 1fr;
+    width: min(480px, calc(100% - 32px));
+    margin: 32px auto;
+  }
+
+  .login-card {
+    padding: 36px 24px;
+    border-right: 1px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .login-side {
+    padding: 32px 24px;
+  }
+}
+
+/* =========================================================
+   Courses page (Courses.jsx + CourseCard.jsx)
+   ========================================================= */
+
+/* ---------- Search bar ---------- */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 16px 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    color-mix(in srgb, var(--primary) 4%, transparent)
+  );
+}
+
+.search-bar input {
+  width: min(560px, 100%);
+  padding: 15px 22px 15px 50px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg);
+  /* magnifying-glass icon drawn with CSS */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234f46e5' stroke-width='2.2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 20px center;
+  box-shadow: var(--shadow-sm);
+  font: 500 16px var(--sans);
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.search-bar input::placeholder {
+  color: var(--text);
+}
+
+.search-bar input:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+.search-bar input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent),
+    var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ---------- Level dropdown ---------- */
+.level-select {
+  min-width: 180px;
+  padding: 15px 48px 15px 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg);
+  /* custom down-arrow drawn with CSS */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%234f46e5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  box-shadow: var(--shadow-sm);
+  font: 600 16px var(--sans);
+  color: var(--text-h);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.level-select:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+.level-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent),
+    var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* Browsers only let you style a few things inside the open list */
+.level-option {
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.level-option:checked {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Sort dropdown ---------- */
+.sort-by {
+  min-width: 190px;
+  padding: 15px 48px 15px 50px;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--primary) 8%, var(--bg));
+  /* sort icon on the left + down-arrow on the right */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234f46e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%234f46e5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 20px center, right 18px center;
+  font: 700 16px var(--sans);
+  color: var(--primary);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sort-by:hover {
+  border-color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 14%, var(--bg));
+  transform: translateY(-1px);
+}
+
+.sort-by:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent),
+    var(--shadow-md);
+}
+
+/* Browsers only let you style a few things inside the open list */
+.sort-option {
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.sort-option:checked {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  background-color: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Page header ---------- */
+.courses-card main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+}
+
+.courses-card {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 4%, transparent),
+    transparent 320px
+  );
+}
+
+.heading-cours-1 {
+  margin-top: 8px;
+  text-align: center;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.discover-courses {
+  margin: 10px 0 40px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* ---------- Card grid ---------- */
+.division-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+/* ---------- Course card ----------
+   CourseCard's elements sit side by side and wrap.
+   "order" arranges them into rows:
+   icon + badges / title / description / instructor / tags /
+   rating · students · duration · price / button */
+.course-card {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 10px 8px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: card-in 0.5s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* colored strip on top that grows on hover */
+.course-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.course-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* cards appear one after another */
+.course-card:nth-child(2) { animation-delay: 0.05s; }
+.course-card:nth-child(3) { animation-delay: 0.1s; }
+.course-card:nth-child(4) { animation-delay: 0.15s; }
+.course-card:nth-child(5) { animation-delay: 0.2s; }
+.course-card:nth-child(6) { animation-delay: 0.25s; }
+.course-card:nth-child(n + 7) { animation-delay: 0.3s; }
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* hide any field that has no data */
+.course-card p:empty {
+  display: none;
+}
+
+/* Row 1: book icon + category + level */
+.course-card > svg:first-child {
+  order: 1;
+  box-sizing: content-box;
+  margin-right: auto;
+  padding: 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  transition: transform 0.3s ease;
+}
+
+.course-card:hover > svg:first-child {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.category-of-courses,
+.courses-level {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.category-of-courses {
+  order: 2;
+  background: color-mix(in srgb, var(--secondary) 12%, transparent);
+  color: var(--secondary);
+}
+
+.courses-level {
+  order: 3;
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+
+/* Title, description, instructor, tags: full-width rows */
+.heading-of-courses,
+.description-of-courses,
+.Instructor,
+.tags {
+  flex-basis: 100%;
+}
+
+.heading-of-courses {
+  order: 4;
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  transition: color 0.2s ease;
+}
+
+.course-card:hover .heading-of-courses {
+  color: var(--primary);
+}
+
+.description-of-courses {
+  order: 5;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.Instructor {
+  order: 6;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.Instructor::before {
+  content: "by ";
+  font-weight: 400;
+  color: var(--text);
+}
+
+.tags {
+  order: 7;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Row: rating · students · duration · price */
+.course-card > svg:nth-of-type(2) {
+  order: 8;
+  margin-top: 8px;
+  color: #f59e0b;
+}
+
+.rating {
+  order: 9;
+  margin-top: 8px;
+  margin-right: 10px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.course-card > svg:nth-of-type(3) {
+  order: 10;
+  margin-top: 8px;
+  color: var(--primary);
+}
+
+.students {
+  order: 11;
+  margin-top: 8px;
+  margin-right: 10px;
+  font-size: 14px;
+}
+
+.students::after {
+  content: " students";
+}
+
+.division-of-clock {
+  order: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.division-of-clock svg {
+  color: var(--text);
+}
+
+.price {
+  order: 13;
+  margin-top: 8px;
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+.price::before {
+  content: "₹";
+  margin-right: 1px;
+  font-size: 15px;
+}
+
+/* View Course button: full width at the bottom */
+.course-card .button-get-started {
+  order: 14;
+  flex-basis: 100%;
+  max-width: none;
+  margin-top: 12px;
+  padding: 12px 20px;
+  /* gradient image paints over the inline blue from Button.jsx */
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: none;
+}
+
+.course-card .button-get-started:hover {
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+/* turn off motion for people who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  .course-card,
+  .course-card::before,
+  .course-card > svg:first-child {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Course details page (CourseDetails.jsx)
+   ========================================================= */
+.courses-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 12px;
+  width: min(860px, calc(100% - 32px));
+  margin: 48px auto 72px;
+  padding: 40px clamp(20px, 5vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--secondary) 10%, transparent), transparent 40%),
+    var(--bg);
+  box-shadow: var(--shadow-md);
+  animation: card-in 0.45s ease both;
+}
+
+/* "Back to Courses" link */
+.courses-detail > a {
+  flex-basis: 100%;
+  width: fit-content;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.courses-detail > a::before {
+  content: "← ";
+}
+
+.courses-detail > a:hover {
+  transform: translateX(-4px);
+  text-decoration: underline;
+}
+
+/* big book icon */
+.courses-detail > svg {
+  box-sizing: content-box;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.courses-detail-heading {
+  flex-basis: 100%;
+  margin-top: 12px;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.para-detail-courses {
+  flex-basis: 100%;
+  max-width: 680px;
+  margin-bottom: 12px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* hide any field that has no data */
+.courses-detail p:empty,
+.courses-detail h1:empty {
+  display: none;
+}
+
+/* ---- category / level / duration / price chips ---- */
+.course-detail-category,
+.course-detail-level,
+.course-detail-students,
+.null-details-courses,
+.course-detail-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-detail-category:hover,
+.course-detail-level:hover,
+.course-detail-students:hover,
+.null-details-courses:hover,
+.course-detail-price:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.course-detail-category {
+  background: color-mix(in srgb, var(--secondary) 12%, transparent);
+  color: var(--secondary);
+}
+
+.course-detail-category::before {
+  content: "📂";
+}
+
+.course-detail-level {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+
+.course-detail-level::before {
+  content: "📶";
+}
+
+.course-detail-students {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+.course-detail-students::before {
+  content: "👥";
+}
+
+.course-detail-students::after {
+  content: " students";
+  font-weight: 600;
+}
+
+/* duration chip: Clock icon + span */
+.null-details-courses {
+  background: color-mix(in srgb, #f59e0b 14%, transparent);
+  color: #b45309;
+}
+
+.null-details-courses svg {
+  flex-shrink: 0;
+}
+
+.span-container {
+  font-weight: 700;
+}
+
+/* price sits on the right, bigger */
+.course-detail-price {
+  margin-left: auto;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.course-detail-price::before {
+  content: "₹";
+}
+
+/* keep price and button at the end of the row */
+.course-detail-price {
+  order: 1;
+}
+
+/* Enroll Now / Already Enrolled button */
+.courses-detail .button-get-started {
+  order: 2;
+  flex-basis: 100%;
+  max-width: none;
+  margin-top: 20px;
+  padding: 16px;
+  font-size: 17px;
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.courses-detail .button-get-started:disabled {
+  background-image: linear-gradient(135deg, var(--success), #15803d);
+  opacity: 1;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* "Course Not found" heading */
+.headin-details {
+  margin: 80px 16px 16px;
+  text-align: center;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+}
+
+.headin-details + a {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 80px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .courses-detail {
+    margin: 24px auto 48px;
+    padding: 28px 20px;
+  }
+
+  .course-detail-price {
+    margin-left: 0;
+  }
+}
+
+/* =========================================================
+   Profile page (Profile.jsx)
+   ========================================================= */
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: min(520px, calc(100% - 32px));
+  margin: 56px auto 72px;
+}
+
+.null-profile-user,
+.main-profile-content {
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-align: center;
+}
+
+/* "Go to Login" link when nobody is logged in */
+.main-profile-content + a {
+  padding: 12px 26px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  padding: 0 32px 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, var(--primary), var(--secondary)) top / 100% 90px no-repeat,
+    var(--bg);
+  box-shadow: var(--shadow-md);
+  animation: card-in 0.45s ease both;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin-top: 38px;
+  border: 5px solid var(--bg);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  font-size: 42px;
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-md);
+}
+
+/* view mode */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+.null-user-data {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.user-profile-email {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.profile-info .button-get-started {
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+/* edit mode */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.profile-label {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.profile-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  font: 500 15px var(--sans);
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.profile-input:focus {
+  border-color: var(--primary);
+  background: var(--bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.profile-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.profile-actions .button-get-started {
+  flex: 1;
+  max-width: none;
+}
+
+.profile-actions .button-get-started[type="submit"] {
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+/* =========================================================
+   Dashboard page (Dashboard.jsx)
+   ========================================================= */
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: min(1100px, calc(100% - 32px));
+  margin: 48px auto 72px;
+}
+
+/* ---------- Header banner ---------- */
+.dashboard-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 40px clamp(24px, 4vw, 44px);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
+    linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--primary) 25%, transparent);
+  overflow: hidden;
+  animation: card-in 0.45s ease both;
+}
+
+.dashboard-header::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -90px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.context-data {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #fff;
+}
+
+.dashboard-subtitle {
+  font-size: 16.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Stat cards ---------- */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: card-in 0.45s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* colored bar on the left of each card */
+.stat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--primary);
+}
+
+.stat-card:nth-child(2)::before { background: var(--success); }
+.stat-card:nth-child(3)::before { background: #f59e0b; }
+.stat-card:nth-child(4)::before { background: #ef4444; }
+
+.stat-card:nth-child(2) { animation-delay: 0.05s; }
+.stat-card:nth-child(3) { animation-delay: 0.1s; }
+.stat-card:nth-child(4) { animation-delay: 0.15s; }
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-number {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-h);
+}
+
+.stat-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ---------- Sections ---------- */
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px clamp(20px, 3vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-section-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* ---------- Continue learning ---------- */
+.dashboard-course-list,
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.dashboard-course-item {
+  display: grid;
+  grid-template-columns: 1fr minmax(140px, 260px) 110px;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard-course-item:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  transform: translateX(4px);
+}
+
+.dashboard-course-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dashboard-course-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dashboard-course-category {
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--secondary) 12%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+/* progress bar */
+.dashboard-progress {
+  width: 100%;
+  height: 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.dashboard-progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.dashboard-progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.dashboard-progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.dashboard-progress-text {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+/* ProgressCard (renders a plain <article>) */
+.dashboard-course-list > article {
+  display: grid;
+  grid-template-columns: 1fr minmax(140px, 260px) auto;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  transition: border-color 0.2s ease;
+}
+
+.dashboard-course-list > article:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+.dashboard-course-list > article h2 {
+  grid-column: 1;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dashboard-course-list > article p {
+  grid-column: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-course-list > article p:empty {
+  display: none;
+}
+
+.dashboard-course-list > article progress {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.dashboard-course-list > article progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.dashboard-course-list > article progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.dashboard-course-list > article progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.dashboard-course-list > article .button-get-started {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  padding: 10px 18px;
+  font-size: 14px;
+  background-image: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: none;
+}
+
+.dashboard-course-list > article .button-get-started:disabled {
+  background-image: linear-gradient(135deg, var(--success), #15803d);
+  opacity: 1;
+}
+
+.dashboard-empty {
+  padding: 24px;
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ---------- Recent activity ---------- */
+.activity-item {
+  position: relative;
+  padding: 4px 0 4px 30px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-h);
+}
+
+/* timeline dot + line */
+.activity-item::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.activity-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 26px;
+  bottom: -14px;
+  width: 2px;
+  background: var(--border);
+}
+
+/* ---------- Dashboard: phones ---------- */
+@media (max-width: 640px) {
+  .dashboard-page {
+    margin: 24px auto 48px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .stat-number {
+    font-size: 28px;
+  }
+
+  .dashboard-course-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .dashboard-progress-text {
+    text-align: left;
+  }
+
+  .dashboard-course-list > article {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-course-list > article progress,
+  .dashboard-course-list > article .button-get-started {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* =========================================================
+   Bookmarks page (Bookmarks.jsx)
+   ========================================================= */
+.bookmarks-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.bookmarks-heading {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* "3 saved courses" pill */
+.bookmarks-count {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Saved course cards ---------- */
+.bookmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* ---------- Nothing saved yet ---------- */
+.bookmarks-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+  padding: 64px 24px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-soft);
+  text-align: center;
+}
+
+.bookmarks-empty::before {
+  content: "🔖";
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  font-size: 36px;
+}
+
+.bookmarks-empty-heading {
+  font-size: 22px;
+}
+
+.bookmarks-link {
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bookmarks-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.bookmarks-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 50%, transparent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .bookmarks-page {
+    padding: 32px 16px 56px;
+  }
+
+  .bookmarks-empty {
+    padding: 48px 16px;
+  }
+}
+
+/* =========================================================
+   Challenges page (Challenges.jsx)
+   ========================================================= */
+.challenges-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.challenges-heading {
+  text-align: center;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.challenges-text {
+  margin: 10px 0 40px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.challenge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.challenge-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+.challenge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* level chip: each level sets its own color */
+.challenge-level {
+  --level-color: var(--success);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--level-color) 12%, transparent);
+  color: var(--level-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.challenge-level.intermediate {
+  --level-color: #d97706;
+}
+
+.challenge-level.advanced {
+  --level-color: #ef4444;
+}
+
+.challenge-points {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.challenge-title {
+  font-size: 20px;
+}
+
+.challenge-category {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.challenge-description {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* example sits at the bottom of the card */
+.challenge-example {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  color: var(--text-h);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .challenges-page {
+    padding: 32px 16px 56px;
+  }
+}
+
+/* =========================================================
+   Settings page (Settings.jsx)
+   ========================================================= */
+.settings-page {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.settings-heading {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.settings-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-title {
+  font-size: 20px;
+}
+
+.settings-text {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+/* Light / Dark switch */
+.theme-options {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: 600 15px var(--sans);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-button:hover {
+  color: var(--text-h);
+}
+
+.theme-button.selected {
+  background: var(--primary);
+  color: #fff;
+}
+
+.theme-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 50%, transparent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .settings-page {
+    padding: 32px 16px 56px;
+  }
+}
+
+/* =========================================================
+   404 page (NotFound.jsx)
+   ========================================================= */
+.notfound-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.notfound-code {
+  font-size: clamp(96px, 22vw, 200px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -4px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.notfound-heading {
+  margin-top: 16px;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+}
+
+.notfound-text {
+  max-width: 420px;
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.notfound-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.notfound-home,
+.notfound-courses {
+  padding: 12px 28px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notfound-home {
+  background: linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+  color: #fff;
+}
+
+.notfound-courses {
+  border-color: var(--border);
+  color: var(--text-h);
+}
+
+.notfound-home:hover,
+.notfound-courses:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.notfound-home:focus-visible,
+.notfound-courses:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 50%, transparent);
+  outline-offset: 3px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: auto;
+  padding: 24px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .navigation-bar {
+    justify-content: center;
+  }
+
+  .Navigation-map {
+    justify-content: center;
+  }
+
+  .Navigation-map a {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .main-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 64px 16px;
+  }
+
+  .main-section::after {
+    white-space: normal;
+  }
+
+  .main-section .button-get-started:first-of-type,
+  .main-section .button-get-started:last-of-type {
+    justify-self: center;
+  }
+
+  .button-get-started {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .null-container,
+  .featured-courses,
+  .Section-3 {
+    padding: 56px 16px;
+  }
+
+  .cat-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .Section-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .Final-sections {
+    margin-top: 32px;
+    padding: 44px 16px;
+  }
+
+
+  .search-bar {
+    padding-top: 32px;
+  }
+
+  .level-select,
+  .sort-by {
+    width: 100%;
+  }
+
+  .courses-card main {
+    padding: 24px 16px 48px;
+  }
+
+  .division-3 {
+    grid-template-columns: 1fr;
+  }
+}
